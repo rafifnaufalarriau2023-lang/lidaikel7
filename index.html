@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerHub PCR — Portal Magang, Pelatihan &amp; Kompetisi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       HALAMAN 1: LOGIN & REGISTRASI
+       ========================================================= -->
+  <section id="auth-view" class="auth-wrapper">
+    <div class="auth-container">
+      <!-- Panel Kiri: Branding & Informasi Singkat -->
+      <div class="auth-brand-panel">
+        <div class="brand-badge">Politeknik Caltex Riau • Kelompok 7</div>
+        <div class="brand-logo">
+          <div class="logo-mark">CH</div>
+          <div>
+            <h1>CareerHub <span>PCR</span></h1>
+            <p class="brand-sub">Portal Karier &amp; Pengembangan Kompetensi</p>
+          </div>
+        </div>
+        <p class="brand-desc">
+          Satu platform terpusat untuk menemukan informasi <strong>magang</strong>,
+          <strong>pelatihan</strong>, dan <strong>kompetisi</strong> terverifikasi
+          bagi mahasiswa Politeknik Caltex Riau.
+        </p>
+
+        <ul class="brand-highlights">
+          <li>
+            <span class="hl-icon">✓</span>
+            <div>
+              <strong>Terpusat &amp; Terverifikasi</strong>
+              <span>Seluruh info diperiksa admin dengan tautan resmi penyelenggara.</span>
+            </div>
+          </li>
+          <li>
+            <span class="hl-icon">⏰</span>
+            <div>
+              <strong>Pengingat Batas Pendaftaran</strong>
+              <span>Penanda otomatis H-3 agar peluang penting tidak terlewat.</span>
+            </div>
+          </li>
+          <li>
+            <span class="hl-icon">📊</span>
+            <div>
+              <strong>Terintegrasi Admin &amp; Wali Dosen</strong>
+              <span>Rekap peminat otomatis dan rekomendasi kegiatan terarah.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="brand-footer">
+          Program Studi Sistem Informasi • Politeknik Caltex Riau 2026/2027
+        </div>
+      </div>
+
+      <!-- Panel Kanan: Form Login, Registrasi & Akun Demo -->
+      <div class="auth-form-panel">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Masuk</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Daftar Akun Mahasiswa</button>
+        </div>
+
+        <!-- Form Login -->
+        <form id="login-form" class="auth-form">
+          <h2>Selamat Datang Kembali</h2>
+          <p class="form-hint">Masuk menggunakan email kampus PCR Anda.</p>
+
+          <div class="form-group">
+            <label for="login-email">Email PCR</label>
+            <input type="email" id="login-email" placeholder="contoh: raka26si@mahasiswa.pcr.ac.id" required />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Kata Sandi</label>
+            <input type="password" id="login-password" placeholder="Masukkan kata sandi" required />
+          </div>
+
+          <div id="login-error" class="form-alert hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">Masuk ke Portal</button>
+
+          <div class="divider"><span>Atau Masuk Cepat (Akun Demo)</span></div>
+
+          <div class="demo-login-grid">
+            <button type="button" class="btn-demo demo-mhs" data-demo-role="mahasiswa">
+              <span class="demo-icon">🎓</span>
+              <span class="demo-text">
+                <strong>Masuk sebagai Mahasiswa</strong>
+                <small>Raka Pratama • 2 SI A (265730101)</small>
+              </span>
+            </button>
+            <button type="button" class="btn-demo demo-admin" data-demo-role="admin">
+              <span class="demo-icon">🛡️</span>
+              <span class="demo-text">
+                <strong>Masuk sebagai Admin / Kemahasiswaan</strong>
+                <small>Pengelola Portal &amp; Verifikasi Info</small>
+              </span>
+            </button>
+            <button type="button" class="btn-demo demo-dosen" data-demo-role="dosen">
+              <span class="demo-icon">👨‍🏫</span>
+              <span class="demo-text">
+                <strong>Masuk sebagai Dosen / Wali Dosen</strong>
+                <small>Dr. Hendra Wijaya, M.Kom • Wali Kelas 2 SI A</small>
+              </span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Form Registrasi Mahasiswa -->
+        <form id="register-form" class="auth-form hidden">
+          <h2>Registrasi Mahasiswa</h2>
+          <p class="form-hint">Buat akun untuk menyimpan favorit, mendaftar minat, dan menerima pengingat.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-nama">Nama Lengkap</label>
+              <input type="text" id="reg-nama" placeholder="Nama sesuai KTM" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-nim">NIM</label>
+              <input type="text" id="reg-nim" placeholder="2657301xx" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-jurusan">Program Studi / Jurusan</label>
+              <select id="reg-jurusan" required>
+                <option value="Sistem Informasi">Sistem Informasi</option>
+                <option value="Teknik Informatika">Teknik Informatika</option>
+                <option value="Teknik Komputer">Teknik Komputer</option>
+                <option value="Teknologi Rekayasa Komputer">Teknologi Rekayasa Komputer</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-kelas">Kelas</label>
+              <select id="reg-kelas" required>
+                <option value="2 SI A">2 SI A</option>
+                <option value="2 SI B">2 SI B</option>
+                <option value="3 SI A">3 SI A</option>
+                <option value="2 TI A">2 TI A</option>
+                <option value="3 TI A">3 TI A</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Mahasiswa PCR</label>
+            <input type="email" id="reg-email" placeholder="nama@mahasiswa.pcr.ac.id" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Kata Sandi</label>
+            <input type="password" id="reg-password" placeholder="Minimal 6 karakter" minlength="6" required />
+          </div>
+
+          <div id="register-msg" class="form-alert hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">Buat Akun Mahasiswa</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APLIKASI UTAMA (SETELAH LOGIN)
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-mark small">CH</div>
+        <div class="topbar-title">
+          <strong>CareerHub <span>PCR</span></strong>
+          <small id="topbar-role-label">Portal Mahasiswa</small>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Lonceng Notifikasi (Khusus Mahasiswa) -->
+        <div id="notif-wrapper" class="notif-wrapper hidden">
+          <button type="button" id="btn-notif" class="icon-btn" title="Notifikasi &amp; Pengingat">
+            🔔
+            <span id="notif-badge" class="notif-badge hidden">0</span>
+          </button>
+          <div id="notif-dropdown" class="notif-dropdown hidden">
+            <div class="notif-header">
+              <strong>Notifikasi &amp; Pengingat</strong>
+              <button type="button" id="btn-clear-notif" class="link-btn">Tutup</button>
+            </div>
+            <div id="notif-list" class="notif-list"></div>
+          </div>
+        </div>
+
+        <div class="user-pill">
+          <div id="user-avatar" class="user-avatar">RP</div>
+          <div class="user-meta">
+            <strong id="user-name">Raka Pratama</strong>
+            <small id="user-sub">265730101 • 2 SI A</small>
+          </div>
+        </div>
+
+        <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-sm" title="Kembalikan data contoh awal">
+          ↻ Reset Demo
+        </button>
+        <button type="button" id="btn-logout" class="btn btn-outline-danger btn-sm">
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         DASHBOARD MAHASISWA
+         ======================================================= -->
+    <main id="mahasiswa-view" class="main-container hidden">
+      <!-- Banner Peringatan Deadline -->
+      <div id="deadline-banner" class="deadline-banner hidden">
+        <div class="banner-left">
+          <span class="banner-icon">⚠️</span>
+          <div>
+            <strong>Pendaftaran Segera Berakhir!</strong>
+            <p id="deadline-banner-text">Ada kegiatan yang batas pendaftarannya kurang dari 3 hari lagi.</p>
+          </div>
+        </div>
+        <button type="button" id="btn-filter-urgent" class="btn btn-warning btn-sm">
+          Lihat yang Mendesak
+        </button>
+      </div>
+
+      <!-- Kartu KPI Mahasiswa -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon blue">📢</div>
+          <div>
+            <span class="kpi-label">Informasi Aktif</span>
+            <strong id="mhs-kpi-aktif" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon amber">⏰</div>
+          <div>
+            <span class="kpi-label">Segera Berakhir (H-3)</span>
+            <strong id="mhs-kpi-urgent" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon teal">⭐</div>
+          <div>
+            <span class="kpi-label">Disimpan Favorit</span>
+            <strong id="mhs-kpi-fav" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green">🎯</div>
+          <div>
+            <span class="kpi-label">Minat &amp; Rekomendasi</span>
+            <strong id="mhs-kpi-minat" class="kpi-value">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab Navigasi Mahasiswa -->
+      <nav class="subnav-tabs" id="mhs-tabs">
+        <button type="button" class="subnav-tab active" data-mhs-tab="all">Semua Informasi</button>
+        <button type="button" class="subnav-tab" data-mhs-tab="favorit">
+          Favorit Saya <span id="tab-badge-fav" class="pill-count">0</span>
+        </button>
+        <button type="button" class="subnav-tab" data-mhs-tab="minat">
+          Daftar Minat Saya <span id="tab-badge-minat" class="pill-count">0</span>
+        </button>
+        <button type="button" class="subnav-tab" data-mhs-tab="rekomendasi">
+          Rekomendasi Dosen <span id="tab-badge-rek" class="pill-count accent">0</span>
+        </button>
+      </nav>
+
+      <!-- Panel Pencarian & Filter -->
+      <section id="mhs-filter-panel" class="filter-panel card">
+        <div class="filter-grid">
+          <div class="filter-item search-box">
+            <label for="filter-search">Cari Kegiatan</label>
+            <input type="text" id="filter-search" placeholder="Cari judul, penyelenggara, atau kata kunci..." />
+          </div>
+          <div class="filter-item">
+            <label for="filter-kategori">Kategori</label>
+            <select id="filter-kategori">
+              <option value="Semua">Semua Kategori</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="filter-bidang">Bidang</label>
+            <select id="filter-bidang">
+              <option value="Semua">Semua Bidang</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="filter-jurusan">Jurusan</label>
+            <select id="filter-jurusan">
+              <option value="Semua">Semua Jurusan</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="filter-tanggal">Batas Tanggal</label>
+            <select id="filter-tanggal">
+              <option value="aktif">Aktif (Terdekat)</option>
+              <option value="urgent">Segera Berakhir (≤ 3 Hari)</option>
+              <option value="minggu">Dalam 7 Hari</option>
+              <option value="semua">Semua (Termasuk Berakhir)</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-footer">
+          <span id="mhs-result-count" class="muted-text">Menampilkan 0 informasi</span>
+          <button type="button" id="btn-reset-filter" class="link-btn">Reset Filter</button>
+        </div>
+      </section>
+
+      <!-- Grid Kartu Kegiatan -->
+      <section id="mhs-cards-container" class="opp-grid"></section>
+
+      <!-- Tab Rekomendasi Dosen -->
+      <section id="mhs-rekomendasi-container" class="rekomendasi-list hidden"></section>
+    </main>
+
+    <!-- =======================================================
+         DASHBOARD ADMIN / KEMAHASISWAAN
+         ======================================================= -->
+    <main id="admin-view" class="main-container hidden">
+      <div class="page-header">
+        <div>
+          <h2>Dashboard Admin / Kemahasiswaan</h2>
+          <p class="muted-text">Kelola informasi kegiatan, verifikasi sumber resmi, pantau rekap peminat, dan ekspor laporan.</p>
+        </div>
+        <button type="button" id="btn-open-add-opp" class="btn btn-primary">
+          + Tambah Informasi Baru
+        </button>
+      </div>
+
+      <!-- Kartu KPI Admin -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon blue">📋</div>
+          <div>
+            <span class="kpi-label">Informasi Aktif</span>
+            <strong id="adm-kpi-aktif" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon amber">⏳</div>
+          <div>
+            <span class="kpi-label">Segera Berakhir</span>
+            <strong id="adm-kpi-urgent" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon slate">🗂️</div>
+          <div>
+            <span class="kpi-label">Berakhir / Arsip</span>
+            <strong id="adm-kpi-berakhir" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green">👥</div>
+          <div>
+            <span class="kpi-label">Total Rekap Peminat</span>
+            <strong id="adm-kpi-peminat" class="kpi-value">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Navigasi Admin -->
+      <nav class="subnav-tabs" id="admin-tabs">
+        <button type="button" class="subnav-tab active" data-admin-tab="kelola">Kelola Informasi</button>
+        <button type="button" class="subnav-tab" data-admin-tab="kategori">Kelola Kategori &amp; Jurusan</button>
+        <button type="button" class="subnav-tab" data-admin-tab="rekap">Rekap Peminat</button>
+        <button type="button" class="subnav-tab" data-admin-tab="laporan">Laporan &amp; Ekspor</button>
+      </nav>
+
+      <!-- Admin Tab 1: Kelola Informasi -->
+      <section id="admin-tab-kelola" class="card section-pad">
+        <div class="toolbar-row">
+          <input type="text" id="admin-search-opp" placeholder="Cari judul atau penyelenggara..." class="input-inline" />
+          <select id="admin-filter-status" class="input-inline">
+            <option value="Semua">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Berakhir">Berakhir</option>
+            <option value="Arsip">Diarsipkan</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Judul Kegiatan &amp; Penyelenggara</th>
+                <th>Kategori / Bidang</th>
+                <th>Jurusan</th>
+                <th>Batas Daftar</th>
+                <th>Verifikasi &amp; Status</th>
+                <th>Peminat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-opp-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Admin Tab 2: Kelola Kategori, Bidang & Jurusan -->
+      <section id="admin-tab-kategori" class="hidden">
+        <div class="master-grid">
+          <div class="card section-pad">
+            <h3>Kategori Kegiatan</h3>
+            <p class="muted-text small-text">Jenis peluang yang tampil di portal mahasiswa.</p>
+            <div class="add-master-row">
+              <input type="text" id="new-kategori-input" placeholder="Tambah kategori baru..." />
+              <button type="button" class="btn btn-primary btn-sm" data-add-master="categories">Tambah</button>
+            </div>
+            <ul id="list-categories" class="chip-list"></ul>
+          </div>
+
+          <div class="card section-pad">
+            <h3>Bidang Kompetensi</h3>
+            <p class="muted-text small-text">Digunakan mahasiswa untuk memfilter minat bidang.</p>
+            <div class="add-master-row">
+              <input type="text" id="new-bidang-input" placeholder="Tambah bidang baru..." />
+              <button type="button" class="btn btn-primary btn-sm" data-add-master="fields">Tambah</button>
+            </div>
+            <ul id="list-fields" class="chip-list"></ul>
+          </div>
+
+          <div class="card section-pad">
+            <h3>Jurusan / Program Studi</h3>
+            <p class="muted-text small-text">Sasaran program studi di Politeknik Caltex Riau.</p>
+            <div class="add-master-row">
+              <input type="text" id="new-jurusan-input" placeholder="Tambah jurusan baru..." />
+              <button type="button" class="btn btn-primary btn-sm" data-add-master="majors">Tambah</button>
+            </div>
+            <ul id="list-majors" class="chip-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Tab 3: Rekap Peminat -->
+      <section id="admin-tab-rekap" class="card section-pad hidden">
+        <div class="toolbar-row">
+          <div>
+            <h3>Rekapitulasi Mahasiswa Peminat Kegiatan</h3>
+            <p class="muted-text small-text">Data otomatis dari formulir daftar minat mahasiswa.</p>
+          </div>
+          <select id="admin-rekap-filter" class="input-inline">
+            <option value="Semua">Semua Kegiatan</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Mahasiswa</th>
+                <th>NIM &amp; Kelas</th>
+                <th>Jurusan</th>
+                <th>Kegiatan Diminati</th>
+                <th>Kategori</th>
+                <th>Tanggal Daftar</th>
+                <th>Catatan Minat</th>
+              </tr>
+            </thead>
+            <tbody id="admin-rekap-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Admin Tab 4: Laporan & Ekspor -->
+      <section id="admin-tab-laporan" class="hidden">
+        <div class="card section-pad">
+          <div class="toolbar-row">
+            <div>
+              <h3>Laporan Rekapitulasi CareerHub PCR</h3>
+              <p class="muted-text small-text">Unduh laporan lengkap daftar kegiatan dan rekap peminat dalam format Microsoft Excel atau Word.</p>
+            </div>
+            <div class="export-actions">
+              <button type="button" id="btn-export-excel" class="btn btn-success">
+                📊 Ekspor Excel (.xls)
+              </button>
+              <button type="button" id="btn-export-word" class="btn btn-primary">
+                📄 Ekspor Word (.doc)
+              </button>
+            </div>
+          </div>
+
+          <div class="report-summary-grid" id="admin-report-summary"></div>
+
+          <h4 class="section-subtitle">Pratinjau Tabel Laporan Kegiatan</h4>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Judul Kegiatan</th>
+                  <th>Kategori</th>
+                  <th>Penyelenggara</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                  <th>Jumlah Peminat</th>
+                </tr>
+              </thead>
+              <tbody id="admin-report-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+         DASHBOARD DOSEN / PEMBIMBING / WALI DOSEN
+         ======================================================= -->
+    <main id="dosen-view" class="main-container hidden">
+      <div class="page-header">
+        <div>
+          <h2>Dashboard Dosen / Wali Dosen</h2>
+          <p class="muted-text">Pantau minat dan keikutsertaan mahasiswa bimbingan per kelas serta kirim rekomendasi kegiatan yang relevan.</p>
+        </div>
+        <button type="button" id="btn-jump-rekomendasi" class="btn btn-primary">
+          + Kirim Rekomendasi Kegiatan
+        </button>
+      </div>
+
+      <!-- Kartu KPI Dosen -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon blue">🎓</div>
+          <div>
+            <span class="kpi-label">Mahasiswa Terpantau</span>
+            <strong id="dsn-kpi-mhs" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green">✅</div>
+          <div>
+            <span class="kpi-label">Aktif Mendaftar Minat</span>
+            <strong id="dsn-kpi-aktif" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon teal">📨</div>
+          <div>
+            <span class="kpi-label">Rekomendasi Terkirim</span>
+            <strong id="dsn-kpi-rek" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon amber">📌</div>
+          <div>
+            <span class="kpi-label">Kegiatan Aktif Tersedia</span>
+            <strong id="dsn-kpi-opp" class="kpi-value">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Navigasi Dosen -->
+      <nav class="subnav-tabs" id="dosen-tabs">
+        <button type="button" class="subnav-tab active" data-dosen-tab="kelas">Pantau Per Kelas (Wali Dosen)</button>
+        <button type="button" class="subnav-tab" data-dosen-tab="minat">Semua Minat Mahasiswa</button>
+        <button type="button" class="subnav-tab" data-dosen-tab="rekomendasi">Kirim &amp; Riwayat Rekomendasi</button>
+      </nav>
+
+      <!-- Dosen Tab 1: Pantau Per Kelas (Wali Dosen) -->
+      <section id="dosen-tab-kelas" class="card section-pad">
+        <div class="toolbar-row">
+          <div>
+            <h3>Pemantauan Mahasiswa Berdasarkan Kelas</h3>
+            <p class="muted-text small-text">Pilih kelas yang Anda ampu sebagai Wali Dosen untuk melihat keaktifan mahasiswa.</p>
+          </div>
+          <div class="inline-controls">
+            <label for="dosen-filter-kelas" class="inline-label">Pilih Kelas:</label>
+            <select id="dosen-filter-kelas" class="input-inline">
+              <option value="2 SI A">2 SI A (Kelas Ampuan)</option>
+              <option value="2 SI B">2 SI B</option>
+              <option value="3 SI A">3 SI A</option>
+              <option value="3 TI A">3 TI A</option>
+              <option value="Semua">Semua Kelas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nama Mahasiswa</th>
+                <th>NIM</th>
+                <th>Kelas</th>
+                <th>Program Studi</th>
+                <th>Jumlah Minat</th>
+                <th>Kegiatan Diminati</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dosen-kelas-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Dosen Tab 2: Semua Minat Mahasiswa -->
+      <section id="dosen-tab-minat" class="card section-pad hidden">
+        <div class="toolbar-row">
+          <div>
+            <h3>Daftar Minat &amp; Keikutsertaan Mahasiswa</h3>
+            <p class="muted-text small-text">Rekap rinci minat magang, pelatihan, dan kompetisi mahasiswa.</p>
+          </div>
+          <select id="dosen-filter-kat-minat" class="input-inline">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Magang">Magang</option>
+            <option value="Pelatihan">Pelatihan</option>
+            <option value="Kompetisi">Kompetisi</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mahasiswa</th>
+                <th>Kelas</th>
+                <th>Kegiatan</th>
+                <th>Kategori</th>
+                <th>Tanggal Daftar</th>
+                <th>Catatan Mahasiswa</th>
+              </tr>
+            </thead>
+            <tbody id="dosen-minat-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Dosen Tab 3: Kirim & Riwayat Rekomendasi -->
+      <section id="dosen-tab-rekomendasi" class="hidden">
+        <div class="dosen-rek-grid">
+          <!-- Form Kirim Rekomendasi -->
+          <form id="form-rekomendasi" class="card section-pad">
+            <h3>Kirim Rekomendasi Kegiatan</h3>
+            <p class="muted-text small-text">Rekomendasi akan langsung muncul di akun dan notifikasi mahasiswa terkait.</p>
+
+            <div class="form-group">
+              <label for="rek-target">Tujuan Mahasiswa / Kelas</label>
+              <select id="rek-target" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="rek-opp">Pilih Kegiatan Aktif</label>
+              <select id="rek-opp" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="rek-catatan">Pesan / Alasan Rekomendasi</label>
+              <textarea id="rek-catatan" rows="3" placeholder="Contoh: Sangat sesuai dengan mata kuliah Proyek Sistem Informasi semester ini..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Kirim Rekomendasi Sekarang</button>
+          </form>
+
+          <!-- Riwayat Rekomendasi Terkirim -->
+          <div class="card section-pad">
+            <h3>Riwayat Rekomendasi Terkirim</h3>
+            <div id="dosen-rek-history" class="rek-history-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: DETAIL INFORMASI KEGIATAN (MAHASISWA)
+       ========================================================= -->
+  <div id="modal-detail" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <div id="detail-badges" class="badge-row"></div>
+          <h2 id="detail-title">Judul Kegiatan</h2>
+          <p id="detail-org" class="muted-text">Penyelenggara</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-detail">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-meta-grid">
+          <div class="meta-box">
+            <span>Batas Pendaftaran</span>
+            <strong id="detail-deadline">-</strong>
+            <small id="detail-countdown" class="countdown-text"></small>
+          </div>
+          <div class="meta-box">
+            <span>Bidang &amp; Jurusan</span>
+            <strong id="detail-bidang">-</strong>
+            <small id="detail-jurusan">-</small>
+          </div>
+          <div class="meta-box">
+            <span>Kontak Penyelenggara</span>
+            <strong id="detail-phone">-</strong>
+            <small id="detail-email">-</small>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Deskripsi Kegiatan</h4>
+          <p id="detail-desc"></p>
+        </div>
+
+        <div class="detail-section">
+          <h4>Persyaratan</h4>
+          <ul id="detail-reqs" class="req-list"></ul>
+        </div>
+
+        <div class="detail-section interest-box">
+          <h4>Pendaftaran Minat (Terdata untuk Admin &amp; Wali Dosen)</h4>
+          <p class="muted-text small-text">
+            Daftarkan minat Anda agar bagian Kemahasiswaan dan Wali Dosen dapat memantau serta memberi dukungan/rekomendasi.
+          </p>
+          <div class="interest-form-row">
+            <input type="text" id="detail-minat-note" placeholder="Catatan singkat (opsional), misal: Tertarik posisi Front-End..." />
+            <button type="button" id="btn-detail-minat" class="btn btn-primary">Daftar Minat</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-detail-fav" class="btn btn-outline">⭐ Simpan Favorit</button>
+        <a id="btn-detail-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+          Buka Tautan Resmi Penyelenggara ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: TAMBAH / UBAH INFORMASI (ADMIN)
+       ========================================================= -->
+  <div id="modal-opp-form" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="opp-modal-title">Tambah Informasi Kegiatan</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-opp-form">&times;</button>
+      </div>
+
+      <form id="opp-form">
+        <input type="hidden" id="opp-id" />
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="opp-judul">Judul Kegiatan *</label>
+              <input type="text" id="opp-judul" placeholder="Contoh: Magang UI/UX Designer Batch 2" required />
+            </div>
+            <div class="form-group">
+              <label for="opp-penyelenggara">Nama Penyelenggara *</label>
+              <input type="text" id="opp-penyelenggara" placeholder="Contoh: PT Telkom Indonesia" required />
+            </div>
+          </div>
+
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label for="opp-kategori">Kategori *</label>
+              <select id="opp-kategori" required></select>
+            </div>
+            <div class="form-group">
+              <label for="opp-bidang">Bidang *</label>
+              <select id="opp-bidang" required></select>
+            </div>
+            <div class="form-group">
+              <label for="opp-jurusan">Sasaran Jurusan *</label>
+              <select id="opp-jurusan" required></select>
+            </div>
+          </div>
+
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label for="opp-deadline">Batas Pendaftaran *</label>
+              <input type="date" id="opp-deadline" required />
+            </div>
+            <div class="form-group">
+              <label for="opp-phone">Nomor Telepon / WA *</label>
+              <input type="text" id="opp-phone" placeholder="0812-xxxx-xxxx" required />
+            </div>
+            <div class="form-group">
+              <label for="opp-email">Email / Gmail Resmi *</label>
+              <input type="email" id="opp-email" placeholder="rekrutmen@perusahaan.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="opp-link">Tautan Resmi Penyelenggara (URL wajib diawali http:// atau https://) *</label>
+            <input type="url" id="opp-link" placeholder="https://karir.perusahaan.co.id/magang" required />
+          </div>
+
+          <div class="form-group">
+            <label for="opp-desc">Deskripsi Lengkap *</label>
+            <textarea id="opp-desc" rows="3" placeholder="Jelaskan ringkasan kegiatan, lokasi/metode, dan manfaat bagi mahasiswa..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="opp-reqs">Persyaratan (pisahkan setiap syarat dengan baris baru) *</label>
+            <textarea id="opp-reqs" rows="3" placeholder="Mahasiswa aktif minimal semester 4&#10;Melampirkan CV dan Portofolio&#10;Bersedia mengikuti program penuh waktu" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="opp-status">Status Publikasi</label>
+              <select id="opp-status">
+                <option value="Aktif">Aktif (Dipublikasikan)</option>
+                <option value="Berakhir">Berakhir</option>
+                <option value="Arsip">Diarsipkan</option>
+              </select>
+            </div>
+            <div class="form-group checkbox-align">
+              <label class="checkbox-label">
+                <input type="checkbox" id="opp-verified" checked />
+                <span>Sumber informasi telah diverifikasi Admin Kemahasiswaan</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="opp-form-error" class="form-alert hidden"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-opp-form">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Informasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
